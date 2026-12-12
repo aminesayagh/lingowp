@@ -1,18 +1,31 @@
 === Linvara – Multilingual & AI Translation ===
 Contributors: masayagh
-Tags: multilingual, translation, localization, ai translation
+Tags: multilingual, translation, translate, ai translation, language switcher
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.6.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Translate WordPress content locally, with optional AI-assisted translation through Linvara Cloud.
+Make your site multilingual without duplicate posts. Free manual translation, optional AI, translated URLs and a language switcher.
 
 == Description ==
 
 Linvara makes a WordPress site multilingual without duplicating it. Your posts, pages, and settings stay exactly as they are — the single source of truth — and Linvara stores each translation next to the original, then swaps it in when a visitor reads the site in another language. Everything below works entirely on your own server, with no account and no external service.
+
+= Free to use, paid only for hosted AI =
+
+The plugin is free and complete. Every translation feature on this page — the boards, the editor, language URLs, SEO tags, the switcher — works without an account and without a time limit. You translate by hand, or connect and use your own OpenAI or Anthropic key.
+
+Paid plans add Linvara's hosted AI translation, with a monthly word allowance, and the add-ons for other plugins:
+
+* **Free** — 1 website, unlimited manual translation, your own AI key, the free TranslatePress migration add-on.
+* **Starter** — $9/month or $90/year. 50,000 AI words a month, 1 website. Adds the Elementor and SEO add-ons.
+* **Pro** — $19/month or $190/year. 200,000 AI words a month, 3 websites. Adds the WooCommerce and ACF add-ons.
+* **Agency** — $59/month or $590/year. 1,000,000 AI words a month, 10 websites. Everything in Pro.
+
+Extra word packs are available for any plan. See https://www.lingowp.com/#pricing for current prices.
 
 = What makes Linvara different =
 
@@ -75,6 +88,30 @@ That runs `wp-scripts build admin-ui/index.js --output-path=assets/admin/build` 
 
 == Frequently Asked Questions ==
 
+= Is Linvara really free? =
+
+Yes. Manual translation of everything Linvara finds, on any number of languages, is free with no time limit and no account. You only pay if you want Linvara's hosted AI to translate for you.
+
+= What do the paid plans add? =
+
+A monthly allowance of hosted AI translation, more websites per licence, and add-ons for Elementor, SEO plugins (Starter), WooCommerce and Advanced Custom Fields (Pro and Agency). All plans include the full workspace and unlimited manual translation.
+
+= What counts as a word? =
+
+Each word of source text that Linvara's hosted AI translates into one language counts once. Manual translations and translations made with your own AI key never count.
+
+= What happens when I run out of AI words? =
+
+AI translation pauses until the next month or until you add a word pack. Your translations stay published, and manual translation keeps working.
+
+= Can I cancel, and what happens to my translations? =
+
+Yes, at any time. Plans are paid through PayPal, so you cancel the subscription from your PayPal account. Every translation is stored in your own WordPress database, so nothing is removed when a plan ends. Refunds follow the refunds policy: https://www.lingowp.com/legal/refunds-policy/
+
+= I use TranslatePress. Can I switch? =
+
+Yes. The free TranslatePress Migration add-on imports your existing TranslatePress translations in the background. Download it from Account → Integrations.
+
 = Does Linvara require a cloud account? =
 
 No. Local manual translation works fully without using any Linvara Cloud feature. The site never connects on its own: an administrator chooses to connect during setup or later from the Workspace or Account page, and can fully disconnect at any time from the Account page.
@@ -90,6 +127,15 @@ Like any other plugin, by you, through WordPress's own Plugins screen. Account �
 = Does the Insights preview track visitors? =
 
 No. The preview contains illustrative placeholders. On a connected site, clicking “Notify me at launch” sends a fixed Insights-interest code through the authenticated support service; no visitor data or frontend-supplied email address is included.
+
+== Screenshots ==
+
+1. The content board: every text of the site, with how much of each language is done.
+2. Translating a row by hand. The row is marked Ready once saved.
+3. Each language's menu: translate everything with AI, publish, or change its settings.
+4. The language switcher in a shop's header.
+5. The same home page in French, with its translated menu and buttons.
+6. Setup: search and add the languages you need.
 
 == For developers ==
 
@@ -150,56 +196,10 @@ Linvara adds suggested disclosure text to WordPress's Privacy Policy Guide. Site
 * Security: translation file paths for plugins and themes are now built only from validated values (type, text domain and locale), so a crafted request can no longer write outside wp-content/uploads/linvara/.
 * Translated titles, excerpts and author bios are escaped where Linvara returns them.
 
-= 1.6.5 =
+= Earlier versions =
 
-* Linvara no longer stores its own files in wp-content/languages. Plugin and theme translations saved with version 1.6.3 or earlier, in wp-content/languages/lingowp/, are no longer used; that folder can be deleted.
-* One release archive: the direct download is now identical to the WordPress.org one, including the human-readable source of the admin screens and of the language switcher.
+* 1.6.0 – 1.6.5: translated image alt text and other HTML attributes, language sitemaps, one release archive with the full source.
+* 1.5.x: new language switcher with design options, WordPress in a subfolder, TranslatePress migration.
+* 1.3.1 – 1.4.1: first marketplace release; connecting to Linvara Cloud became an explicit choice.
 
-= 1.6.4 =
-
-* Translation files for plugins and themes now live in your uploads folder (wp-content/uploads/linvara/languages/). Existing files are moved there automatically on update; nothing to re-translate.
-* Multisite: Linvara now activates on every site of a network, not only the first one. "Network Activate" sets up every existing site and each site created later, and deleting a site removes its Linvara tables cleanly.
-* Other plugins' admin notices are no longer hidden on Linvara's screens; they show above the app.
-* Language switcher styles are now loaded through WordPress's standard style system.
-* Requires WordPress 6.9 or later (bundled Action Scheduler 4.2).
-
-= 1.6.3 =
-
-* Renamed from LingoWP to Linvara. Settings, translations and add-ons carry over unchanged.
-
-= 1.6.1 =
-
-* Maintenance release for the WordPress.org review: file cleanup uses wp_delete_file(), URL parsing uses wp_parse_url(), error messages are escaped, and every database query carries a stated reason for its coding-standards exception. No change in behaviour.
-
-= 1.6.0 =
-
-* Text inside HTML attributes is now translated: image alt text, tooltips (title), screen-reader labels (aria-label), form placeholders and button labels — in post content and in your theme or plugins' templates alike. Template rows on the board show which attribute they are, for example "@alt" or "@placeholder". Existing content is re-scanned once after the update.
-* When an image opens in a lightbox ("Expand on click"), the enlarged image and its label use the translated alt text too.
-* The WordPress XML sitemap (wp-sitemap.xml) now lists every page in each published language, at the same URLs as the hreflang tags, including translated slugs. Pages with nothing translated yet in a language are left out of that language's sitemap, since they are marked noindex.
-
-= 1.5.1 =
-
-* Migration add-ons can be downloaded from the Account page's Integrations tab: TranslatePress Migration is free, with a Download button and the steps to install it.
-* The Integrations tab lists a migration add-on whenever the plugin it migrates from is installed, even if that plugin is already deactivated.
-
-= 1.5.0 =
-
-* New language switcher: a dropdown with design options (layout, labels, flags, colours) and an optional floating switcher, set up from the Account page with a live preview. When the first language is published, a notice points to it.
-* Works on WordPress installed in a subfolder (for example example.com/blog/), and language links keep the site's own trailing-slash style.
-* Migration from TranslatePress: with the free TranslatePress Migration add-on, a new Migration tab on the Account page imports existing TranslatePress translations in the background, then lets you disable TranslatePress. The dashboard suggests it when TranslatePress is installed.
-* Imported translations carry an "Imported" label on the board; double-click it to mark a translation as your own.
-* Fixed: the Plugins & Themes board found no translatable strings when another plugin (such as Plugin Check) loaded an older PHP parser first. Every site re-scans once.
-
-= 1.4.1 =
-
-* Connecting to Linvara Cloud is now an explicit choice during setup. The plugin contacts no external service until an administrator connects.
-* Plugin and theme translations are written to their own `wp-content/uploads/linvara/languages/` folder, so a WordPress language-pack update can no longer overwrite them. They are removed when the plugin is deleted.
-* Translated text is now sanitised on output in every context, matching what WordPress applies to post content.
-* Uses WordPress 6.9's template enhancement output buffer where it is available, falling back to the plugin's own buffer otherwise.
-* Add-ons are no longer downloaded or installed by the plugin. The Integrations tab lists what a plan includes; add-ons are installed like any other plugin.
-* The admin interface source and the build configuration now ship inside the package.
-* Removed an unused JavaScript scanner and its parser, about 1.1 MB.
-
-= 1.3.1 =
-
-* Initial marketplace release candidate.
+The full history is on GitHub: https://github.com/aminesayagh/lingowp/releases
