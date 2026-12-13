@@ -12,7 +12,8 @@ Translate by hand for free, or connect to Linvara Cloud for AI translation.
 **[Contributing](CONTRIBUTING.md)** ·
 **[Security](SECURITY.md)**
 
-> **Status:** version 1.6.6, in review for the WordPress.org plugin directory.
+> **Status:** version 1.6.8, available in the
+> [WordPress.org plugin directory](https://wordpress.org/plugins/linvara/).
 > Requires WordPress 6.9+ and PHP 7.4+. Licensed GPL-2.0-or-later.
 
 ## What it does
@@ -41,10 +42,12 @@ Translate by hand for free, or connect to Linvara Cloud for AI translation.
 
 ## Install
 
+- **From WordPress.org:** in WordPress, go to *Plugins → Add New*, search
+  for "Linvara" and click *Install Now*. The plugin page is
+  [wordpress.org/plugins/linvara](https://wordpress.org/plugins/linvara/).
 - **From a release:** download the latest `linvara-<version>.zip` from
   [Releases](https://github.com/aminesayagh/lingowp/releases), then in
   WordPress go to *Plugins → Add New → Upload Plugin*.
-- **From WordPress.org:** once the directory review is complete.
 
 After activating, open **Linvara** in the admin menu: a short setup asks for
 your preferences, then you add your first language.
