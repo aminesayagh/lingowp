@@ -30,6 +30,7 @@ use LingoWP\Switcher\SwitcherSettingsRestController;
 use LingoWP\Switcher\SwitcherShortcode;
 use LingoWP\Resolution\Seo\LanguageHtmlAttributes;
 use LingoWP\Admin\PermalinkNotice;
+use LingoWP\Admin\ReviewNotice;
 use LingoWP\Resolution\PublicLinkRewriter;
 use LingoWP\Resolution\PublicRenderPipeline;
 use LingoWP\Resolution\Seo\SeoHeadTranslator;
@@ -444,6 +445,7 @@ class Plugin
         (new AdminAssets())->register();
         (new OnboardingPageController(new NotifyEmailResolver()))->register();
         (new PermalinkNotice($languageRegistry))->register();
+        (new ReviewNotice($languageRegistry))->register();
 
         // Dev-only "reset translation data" tool. Never registered on a
         // real customer site — see ResetPageController's class doc. The
